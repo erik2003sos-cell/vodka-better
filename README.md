@@ -1,242 +1,572 @@
 # vodka-better
 VODKA BETTER – independent graphics performance and diagnostics project
-# VODKA BETTER
+# 🍸 VODKA BETTER
 
-\<h3 align="center">A community-driven graphics performance and rendering technology project.\</h3>
+### Next-generation graphics performance, rendering research and optimization technology.
 
-\<p align="center">   \<strong>Better frame pacing. Smarter resource management. Deeper performance insights.\</strong> \</p>
+**Better frame pacing. Smarter memory management. Improved rendering stability. More control.**
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Project-VODKA%20BETTER-blueviolet?style=for-the-badge](https://img.shields.io/badge/Project-VODKA%20BETTER-blueviolet?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Status-Early%20Development-orange?style=for-the-badge](https://img.shields.io/badge/Status-Early%20Development-orange?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Platform-Windows-blue?style=for-the-badge](https://img.shields.io/badge/Platform-Windows-blue?style=for-the-badge)" /> \</p>
+![Project](https://img.shields.io/badge/Project-VODKA%20BETTER-blueviolet?style=for-the-badge)
+![Status](https://img.shields.io/badge/Development-Early%20Access-orange?style=for-the-badge)
+![Platform](https://img.shields.io/badge/Platform-Windows-blue?style=for-the-badge)
+![Language](https://img.shields.io/badge/Language-Rust%20%7C%20C%2B%2B-orange?style=for-the-badge)
+![License](https://img.shields.io/badge/License-Under%20Review-lightgrey?style=for-the-badge)
 
 ---
 
-## About
+# 📖 Table of Contents
 
-**VODKA BETTER** is an independent community development project focused on graphics performance, rendering technology, frame pacing, resource management, and advanced performance diagnostics.
+- [About the Project](#-about-the-project)
+- [Our Vision](#-our-vision)
+- [Project Objectives](#-project-objectives)
+- [Core Development Areas](#-core-development-areas)
+- [Rendering Technology](#-rendering-technology)
+- [Memory Management](#-memory-management)
+- [Frame Generation](#-frame-generation)
+- [Performance Monitoring](#-performance-monitoring)
+- [Architecture](#-architecture)
+- [Technology Stack](#-technology-stack)
+- [Performance Benchmarking](#-performance-benchmarking)
+- [Development Roadmap](#-development-roadmap)
+- [Repository Structure](#-repository-structure)
+- [Building from Source](#-building-from-source)
+- [Testing and Quality](#-testing-and-quality)
+- [Known Limitations](#-known-limitations)
+- [Contributing](#-contributing)
+- [Licensing](#-licensing)
+- [Disclaimer](#-disclaimer)
 
-The project aims to build on publicly available VODKA technology and its documented architecture, while exploring improvements, new tools, and independently developed components.
+---
 
-Our goal is to create a more transparent, maintainable, and capable graphics technology project with a strong focus on real-world performance and stability.
+# 🚀 About the Project
 
-This is not simply about achieving a higher average FPS number. Smooth frame delivery, consistent performance, predictable resource usage, and responsive controls are equally important.
+**VODKA BETTER** is an independent community-driven development project focused on graphics performance, rendering technology, memory efficiency, frame pacing, and advanced performance diagnostics.
 
-## Project Vision
+The project aims to continue development from the publicly available VODKA codebase, studying its architecture and preserving useful existing components wherever possible.
 
-Modern graphics applications face several challenges:
+Instead of immediately rewriting existing systems, VODKA BETTER prioritizes understanding the original implementation, identifying bottlenecks, and developing improvements through careful engineering.
 
-- Unstable frame times and inconsistent frame delivery.
-- Inefficient GPU and memory resource utilization.
-- Texture streaming bottlenecks.
-- VRAM allocation pressure.
-- Input latency and synchronization overhead.
-- Difficult-to-understand performance problems.
-- Limited visibility into rendering behavior.
+The long-term objective is to establish a more maintainable, measurable, and capable graphics technology project.
 
-VODKA BETTER aims to investigate these areas and develop practical solutions through measurable improvements, careful testing, and maintainable engineering.
+### What makes VODKA BETTER different?
 
-## Core Development Areas
+Many graphics optimization projects focus almost entirely on average FPS.
 
-### 1. Frame Pacing & Frame-Time Stability
+We believe performance is much more complex.
 
-Consistent frame delivery is one of the most important aspects of a smooth rendering experience.
+A rendering system should also provide:
 
-Planned work includes:
+- Consistent frame delivery.
+- Stable frame times.
+- Efficient memory allocation.
+- Predictable texture streaming.
+- Low rendering overhead.
+- Responsive input handling.
+- Reliable GPU resource management.
+- Detailed performance diagnostics.
+- Reproducible benchmarking.
+- Better stability under demanding workloads.
 
-- Frame-time analysis.
+Our development philosophy is simple:
+
+**Measure everything. Understand the bottleneck. Improve the implementation. Test the result.**
+
+---
+
+# 🎯 Our Vision
+
+The vision behind VODKA BETTER is to develop a more advanced and transparent graphics technology environment.
+
+Modern rendering workloads place significant demands on hardware. GPU memory, texture streaming, shader compilation, synchronization, and presentation timing can all affect performance.
+
+Even powerful hardware can experience inconsistent frame delivery when individual parts of the rendering pipeline are inefficient.
+
+VODKA BETTER aims to investigate these problems and develop practical improvements.
+
+Our long-term vision includes:
+
+1. Advanced rendering diagnostics.
+2. Better frame pacing analysis.
+3. Improved resource management.
+4. More efficient texture streaming research.
+5. GPU and VRAM monitoring.
+6. Input latency analysis.
+7. Official graphics SDK integrations.
+8. Better development and debugging tools.
+9. More reliable configuration and logging.
+10. A maintainable open-source development environment.
+
+---
+
+# 🧭 Project Objectives
+
+| Priority | Development Area | Objective |
+|---|---|---|
+| Critical | Frame Pacing | Improve frame-time consistency |
+| Critical | Stability | Reduce crashes and rendering errors |
+| High | VRAM Management | Understand and monitor memory pressure |
+| High | Texture Streaming | Investigate resource loading behavior |
+| High | GPU Monitoring | Improve performance visibility |
+| High | Input Latency | Measure rendering responsiveness |
+| Medium | Frame Generation | Research supported official integrations |
+| Medium | Diagnostics | Expand debugging and telemetry |
+| Medium | Automation | Improve builds and testing |
+
+These are development objectives, not claims that these features are already implemented.
+
+---
+
+# ⚡ Core Development Areas
+
+## 1. Frame Pacing & Frame-Time Stability
+
+Frame pacing is one of the most important parts of a smooth rendering experience.
+
+A high average FPS does not necessarily mean that frames are delivered consistently.
+
+Irregular frame delivery can produce visible stuttering, uneven motion, and inconsistent responsiveness.
+
+### Planned development
+
+- Frame-time measurement.
+- Frame-time variance analysis.
 - Frame pacing diagnostics.
-- Frame-time variance monitoring.
 - Presentation timing analysis.
 - Stutter detection.
-- Synchronization diagnostics.
-- Low-percentile performance measurements.
+- Frame synchronization research.
+- 1% low and 0.1% low measurements.
+- Frame delivery consistency reports.
+- Performance regression detection.
 
-**Goal:** Improve consistency, not just peak FPS.
+### Performance objectives
 
-### 2. Texture Streaming & Resource Management
+- Reduce unnecessary frame-time spikes.
+- Identify synchronization bottlenecks.
+- Improve consistency between consecutive frames.
+- Make performance changes measurable.
+- Avoid sacrificing stability for peak FPS.
 
-Efficient resource management is essential for modern graphics workloads.
+**Main objective:** Deliver smoother and more consistent rendering behavior.
 
-Planned development includes:
+## 2. Texture Streaming & Resource Management
 
-- Texture memory monitoring.
+Texture streaming is a major part of modern graphics workloads.
+
+Poor resource management can result in unnecessary memory pressure, delayed texture availability, visual inconsistencies, and performance degradation.
+
+### Planned development
+
+- Texture resource monitoring.
 - Resource allocation diagnostics.
 - Streaming behavior analysis.
 - Memory pressure detection.
 - Resource lifetime tracking.
-- Texture loading performance measurements.
-- Detection of inefficient resource usage.
+- Texture loading measurements.
+- Resource usage logging.
+- Investigation of inefficient memory transfers.
+- Resource cleanup diagnostics.
 
-**Goal:** Make resource usage more predictable and easier to diagnose.
+### Research objectives
 
-### 3. GPU Performance & VRAM Monitoring
+Understand how resources move through the rendering pipeline and identify opportunities to reduce unnecessary work.
 
-Understanding what the GPU is doing is essential when investigating performance problems.
+**Main objective:** Make resource usage more efficient, predictable, and measurable.
 
-Planned tools include:
+## 3. GPU Performance & VRAM Monitoring
 
-- GPU utilization monitoring.
+GPU performance is influenced by multiple interacting factors.
+
+A GPU can be underutilized because of CPU limitations, synchronization, memory pressure, or other rendering bottlenecks.
+
+### Planned monitoring
+
+- GPU utilization.
 - Dedicated VRAM usage.
-- Shared GPU memory monitoring.
-- Memory allocation tracking.
-- GPU workload diagnostics.
+- Shared GPU memory usage.
+- Memory allocation behavior.
+- GPU workload analysis.
 - Frame-time correlation.
 - Performance logging.
+- Hardware capability detection.
+- Temperature and clock telemetry where supported.
 
-**Goal:** Provide useful information instead of relying on guesses.
+### Example diagnostic metrics
 
-### 4. Input Latency & Responsiveness
+| Metric | Description |
+|---|---|
+| GPU Usage | Percentage of GPU utilization |
+| Dedicated VRAM | Memory reserved on the graphics card |
+| Shared GPU Memory | System memory used by the GPU |
+| GPU Clock | Current graphics processor frequency |
+| Temperature | GPU temperature |
+| Frame Time | Time needed to produce a frame |
+| Average FPS | Average frames per second |
+| 1% Low FPS | Lower-end frame-rate consistency |
 
-A smooth experience should also feel responsive.
+**Main objective:** Make GPU bottlenecks easier to identify.
 
-Research areas include:
+## 4. Input Latency & Responsiveness
+
+Performance is not only about what appears on screen.
+
+How quickly the system responds to input also matters.
+
+### Planned research
 
 - Input-to-render timing measurements.
 - Presentation queue analysis.
-- Frame synchronization.
-- Latency diagnostics.
-- Responsiveness testing.
+- Frame synchronization diagnostics.
+- Input responsiveness testing.
+- Latency measurement logging.
+- Rendering pipeline analysis.
 
-**Goal:** Understand and reduce avoidable latency where technically possible.
+**Main objective:** Understand where avoidable latency occurs and investigate ways to reduce it.
 
-### 5. Frame Generation Technology
+## 5. Frame Generation Technology
 
-Frame Generation is an important area of modern graphics development.
+Frame Generation is an important part of modern graphics technology.
 
-VODKA BETTER intends to investigate supported and officially documented technologies, including:
+It introduces additional frames into the presentation pipeline and can improve perceived motion smoothness when correctly supported.
+
+However, Frame Generation also introduces additional technical considerations involving synchronization, latency, frame pacing, and hardware compatibility.
+
+### Technologies under investigation
 
 - NVIDIA DLSS Frame Generation.
-- AMD FSR Frame Generation.
-- Supported vendor SDK integrations.
+- AMD FidelityFX Super Resolution.
+- Official vendor SDK integrations.
+- Supported presentation technologies.
 - Frame pacing interactions.
-- Frame Generation performance telemetry.
-- Compatibility and capability detection.
+- Frame Generation telemetry.
+- Hardware capability detection.
 
-All integrations must respect the relevant SDK licenses, hardware requirements, and distribution conditions.
+### Development priorities
 
-**Goal:** Build a reliable understanding of Frame Generation technology and its performance characteristics.
+- Correct SDK integration.
+- Compatibility validation.
+- Frame-time measurement.
+- Latency analysis.
+- Performance comparisons.
+- Stability testing.
 
-### 6. Stability & Reliability
+All integrations must follow official SDK documentation, licensing terms, and hardware requirements.
 
-Performance is meaningless if the application is unstable.
+**Main objective:** Investigate reliable and properly supported Frame Generation technology.
 
-Development priorities include:
+## 6. Stability & Reliability
+
+A performance improvement is not useful if it introduces instability.
+
+Stability is therefore a core development priority.
+
+### Planned improvements
 
 - Crash diagnostics.
-- Logging improvements.
+- Structured logging.
 - Error reporting.
 - Configuration validation.
 - Resource cleanup.
-- Reproducible testing.
+- Better failure handling.
 - Regression testing.
+- Reproducible test environments.
+- Build verification.
 
-**Goal:** Make stability a core engineering priority.
-
----
-
-## Technical Direction
-
-The technology stack will be determined by inspecting the existing source code and its actual dependencies.
-
-Potential areas of investigation include:
-
-| Technology     | Purpose                                                  |
-| -------------- | -------------------------------------------------------- |
-| Rust           | Systems programming and performance-sensitive components |
-| Direct3D 12    | Modern Windows graphics API                              |
-| Vulkan         | Cross-platform graphics API research                     |
-| HLSL           | Shader development                                       |
-| CMake          | Native build configuration where appropriate             |
-| Git            | Version control                                          |
-| GitHub Actions | Automated builds and testing                             |
-
-These are investigation targets, not claims that every technology is already implemented.
-
-## Development Philosophy
-
-VODKA BETTER follows several principles:
-
-**Preserve working technology**
-
-Existing architecture and functioning components should be understood before major changes are made.
-
-**Measure before optimizing**
-
-Every performance improvement should be supported by measurements or reproducible testing.
-
-**Avoid unnecessary rewrites**
-
-A complete rewrite is not automatically better than improving an existing implementation.
-
-**Keep development transparent**
-
-Changes should be documented, reviewed, and traceable through Git history.
-
-**Prioritize stability**
-
-Experimental features should not compromise the reliability of established functionality.
-
-**Respect licensing**
-
-Original project licenses, attribution requirements, third-party SDK licenses, and redistribution restrictions must be respected.
+**Main objective:** Make reliability part of every development decision.
 
 ---
 
-## Roadmap
+# 🖥️ Rendering Technology
 
-### Phase 1 — Foundation
+VODKA BETTER will investigate modern graphics APIs and rendering technologies based on the existing architecture and project requirements.
 
-- [x] Create the VODKA BETTER GitHub repository.
-- [x] Establish project identity.
-- [ ] Inspect the original VODKA source code.
-- [ ] Review upstream architecture and dependencies.
-- [ ] Verify license and attribution requirements.
+### Direct3D 12
+
+Direct3D 12 provides low-level access to modern Windows graphics hardware.
+
+Research areas include:
+
+- Command queues.
+- Command lists.
+- Resource barriers.
+- Descriptor management.
+- GPU synchronization.
+- Resource allocation.
+- Presentation behavior.
+
+### Vulkan
+
+Vulkan provides an explicit graphics API with fine-grained control over GPU operations.
+
+Potential research areas include:
+
+- Command buffers.
+- Synchronization primitives.
+- Memory allocation.
+- Descriptor sets.
+- Pipeline management.
+- Resource lifetime management.
+
+### Shader Technology
+
+Shader research may include:
+
+- HLSL development.
+- Shader compilation.
+- Shader debugging.
+- Pipeline compatibility.
+- Rendering correctness.
+- Performance analysis.
+
+These technologies will only be incorporated where they fit the actual project architecture.
+
+---
+
+# 🧠 Memory Management
+
+Memory efficiency is a major development priority.
+
+Graphics workloads can consume significant amounts of dedicated GPU memory.
+
+When memory pressure increases, systems may rely more heavily on shared memory or resource eviction, potentially affecting performance.
+
+### Planned diagnostic capabilities
+
+- Dedicated memory usage tracking.
+- Shared memory usage tracking.
+- Allocation monitoring.
+- Resource lifetime diagnostics.
+- Memory pressure indicators.
+- Resource loading measurements.
+- Memory usage history.
+- Performance correlation.
+
+### Important distinction
+
+VODKA BETTER does not claim to physically increase GPU memory capacity.
+
+The objective is to investigate inefficient allocation, unnecessary memory usage, and resource management behavior.
+
+---
+
+# 📊 Performance Monitoring
+
+Performance monitoring should provide meaningful information without introducing unnecessary overhead.
+
+### Planned monitoring interface
+
+A future diagnostics interface may display:
+
+| Category | Information |
+|---|---|
+| CPU | Utilization and workload |
+| GPU | Utilization and clock speed |
+| VRAM | Dedicated and shared usage |
+| FPS | Current and average frame rate |
+| Frame Time | Current and historical frame times |
+| Latency | Measured responsiveness |
+| Memory | Allocation and pressure |
+| Stability | Errors, warnings and events |
+
+### Logging
+
+Performance logs should make it possible to compare different configurations and identify regressions.
+
+Potential features:
+
+- Timestamped performance logs.
+- CSV export.
+- Session summaries.
+- Frame-time history.
+- Hardware information.
+- Benchmark comparison reports.
+
+---
+
+# 🏗️ Architecture
+
+VODKA BETTER intends to preserve the useful architecture of the original VODKA project wherever practical.
+
+The original source code must be inspected before making structural changes.
+
+### Architectural priorities
+
+- Modular development.
+- Clear component boundaries.
+- Reusable diagnostics.
+- Efficient resource management.
+- Maintainable configuration.
+- Structured logging.
+- Testable functionality.
+- Minimal unnecessary dependencies.
+
+### Proposed independent components
+
+| Component | Responsibility |
+|---|---|
+| Diagnostics | Performance measurement |
+| Monitoring | Hardware and resource telemetry |
+| Benchmarking | Reproducible performance tests |
+| Configuration | Application settings |
+| Logging | Structured diagnostic output |
+| Testing | Automated validation |
+
+This is a conceptual breakdown. The actual implementation must follow the verified source architecture.
+
+---
+
+# 🛠️ Technology Stack
+
+The final technology stack will be determined after source inspection.
+
+Potential technologies include:
+
+| Technology | Intended Use |
+|---|---|
+| Rust | Systems programming |
+| C++ | Native performance-sensitive components |
+| Direct3D 12 | Windows graphics research |
+| Vulkan | Graphics API research |
+| HLSL | Shader development |
+| CMake | Native build configuration |
+| Git | Version control |
+| GitHub Actions | Automated testing and builds |
+
+No technology is considered implemented merely because it appears in this list.
+
+---
+
+# 📈 Performance Benchmarking
+
+Performance improvements must be measured rather than assumed.
+
+A reliable benchmark should use consistent conditions.
+
+### Important metrics
+
+| Metric | Purpose |
+|---|---|
+| Average FPS | Overall rendering throughput |
+| 1% Low FPS | Frame-rate consistency |
+| 0.1% Low FPS | Detection of severe frame-time instability |
+| Frame Time | Individual frame duration |
+| GPU Usage | GPU workload |
+| VRAM Usage | Dedicated graphics memory consumption |
+| Shared Memory | System memory used by graphics workloads |
+| Input Latency | Input responsiveness |
+
+### Benchmarking principles
+
+1. Use the same hardware.
+2. Use identical test conditions.
+3. Record baseline performance.
+4. Change one major variable at a time.
+5. Repeat measurements.
+6. Compare frame-time distributions.
+7. Document regressions.
+8. Never report unverified improvements.
+
+### Example benchmark report
+
+```text
+VODKA BETTER PERFORMANCE REPORT
+
+Hardware:
+GPU:
+CPU:
+RAM:
+
+Test Configuration:
+Resolution:
+Graphics Settings:
+Rendering Mode:
+
+Results:
+Average FPS:
+1% Low:
+0.1% Low:
+Average Frame Time:
+Peak VRAM Usage:
+
+Comparison:
+Baseline:
+New Build:
+Difference:
+
+Test Status:
+Verified / Experimental
+```
+
+---
+
+# 🗺️ Development Roadmap
+
+## Phase 1 — Foundation
+
+- [ ] Inspect original VODKA source code.
+- [ ] Review upstream architecture.
+- [ ] Identify the latest accessible upstream commit.
+- [ ] Review license and attribution requirements.
+- [ ] Document dependencies.
 - [ ] Establish development branches.
-- [ ] Document build instructions.
-- [ ] Establish baseline testing.
+- [ ] Verify the build environment.
+- [ ] Create baseline documentation.
+- [ ] Establish initial tests.
 
-### Phase 2 — Diagnostics
+## Phase 2 — Diagnostics
 
-- [ ] Frame-time monitoring.
 - [ ] GPU utilization monitoring.
-- [ ] VRAM monitoring.
-- [ ] Resource allocation diagnostics.
-- [ ] Logging improvements.
+- [ ] Dedicated VRAM monitoring.
+- [ ] Shared memory monitoring.
+- [ ] Frame-time collection.
+- [ ] FPS monitoring.
+- [ ] Structured logging.
 - [ ] Performance report generation.
 
-### Phase 3 — Performance Research
+## Phase 3 — Rendering Analysis
 
-- [ ] Frame pacing analysis.
+- [ ] Frame pacing research.
+- [ ] Synchronization analysis.
 - [ ] Texture streaming investigation.
+- [ ] Resource allocation analysis.
 - [ ] Memory pressure diagnostics.
 - [ ] Input latency measurements.
-- [ ] Rendering bottleneck analysis.
 
-### Phase 4 — Advanced Graphics
+## Phase 4 — Advanced Graphics Research
 
 - [ ] Investigate official Frame Generation SDKs.
-- [ ] Evaluate supported rendering technologies.
-- [ ] Develop independent diagnostic components.
-- [ ] Improve performance telemetry.
+- [ ] Evaluate supported graphics APIs.
+- [ ] Investigate shader performance.
+- [ ] Improve diagnostics.
 - [ ] Expand hardware capability detection.
+- [ ] Develop independent graphics tools.
 
-### Phase 5 — Stability & Release
+## Phase 5 — Stability & Optimization
 
-- [ ] Automated testing.
-- [ ] Regression testing.
-- [ ] Documentation improvements.
-- [ ] Release packaging.
-- [ ] Versioned releases.
-- [ ] Community feedback.
+- [ ] Automated regression testing.
+- [ ] Build verification.
+- [ ] Crash diagnostics.
+- [ ] Configuration improvements.
+- [ ] Performance comparisons.
+- [ ] Resource cleanup testing.
 
-*Roadmap items are planned goals, not completed or guaranteed features.*
+## Phase 6 — Release Preparation
+
+- [ ] Complete documentation.
+- [ ] Finalize licensing.
+- [ ] Prepare release packaging.
+- [ ] Publish verified release notes.
+- [ ] Collect community feedback.
+- [ ] Establish a stable release process.
+
+**Roadmap items are planned development goals. They are not claims of completed functionality.**
 
 ---
 
-## Repository Structure
+# 📁 Repository Structure
 
-The repository structure will follow the existing source architecture wherever practical.
+The project will preserve the original source structure where practical.
 
-A possible organizational structure for new independent components:
+New independent development components may use a structure similar to:
 
 ```text
 vodka-better/
@@ -250,7 +580,8 @@ vodka-better/
 ├── docs/
 │   ├── architecture/
 │   ├── development/
-│   └── performance/
+│   ├── performance/
+│   └── testing/
 │
 ├── tools/
 │   └── diagnostics/
@@ -261,72 +592,174 @@ vodka-better/
     └── workflows/
 ```
 
-This is a proposed structure. Existing upstream source directories should be preserved rather than moved merely to match this example.
+The actual directory layout will be documented after inspecting the source repository.
 
-## Performance Testing
+---
 
-Performance improvements should be evaluated using reproducible measurements.
+# 💻 Building from Source
 
-Useful metrics include:
+Build instructions will be finalized after the existing source code, toolchain, and dependencies have been inspected.
 
-| Metric          | What it tells us                         |
-| --------------- | ---------------------------------------- |
-| Average FPS     | Overall rendering throughput             |
-| 1% Low FPS      | Lower-end frame-rate consistency         |
-| 0.1% Low FPS    | Severe frame-time instability            |
-| Frame Time      | Time required to produce a frame         |
-| VRAM Usage      | Dedicated GPU memory consumption         |
-| GPU Utilization | GPU workload level                       |
-| Input Latency   | Responsiveness of the rendering pipeline |
+### General requirements
 
-Comparisons should use consistent hardware, settings, workloads, and testing conditions.
+Potential requirements include:
 
-## Contributing
+- Windows development environment.
+- Git.
+- Rust toolchain, if required.
+- CMake, if required.
+- Supported native compiler.
+- Required graphics SDKs.
+- Project dependencies.
 
-Contributions and technical discussions are welcome.
+### Source checkout
 
-Before submitting changes:
+```powershell
+git clone https://github.com/erik2003sos-cell/vodka-better.git
+cd vodka-better
+```
 
-1. Understand the existing implementation.
-2. Keep changes focused.
-3. Document new functionality.
-4. Include relevant testing information.
-5. Avoid committing generated binaries, private credentials, or copyrighted third-party assets.
-6. Clearly identify experimental features.
+### Development branch
 
-Please use GitHub Issues for bug reports and feature discussions.
+```powershell
+git switch vodka-better-dev
+```
 
-## Licensing & Attribution
+Build commands will be documented once the actual build configuration has been verified.
+
+---
+
+# 🧪 Testing and Quality
+
+Quality assurance is an important part of the project.
+
+Changes should be validated before being considered stable.
+
+### Testing priorities
+
+- Compilation tests.
+- Unit tests.
+- Integration tests.
+- Resource management tests.
+- Configuration tests.
+- Performance regression tests.
+- Stability tests.
+
+### Development status labels
+
+| Label | Meaning |
+|---|---|
+| Planned | Not implemented |
+| Experimental | Under development |
+| Testing | Being validated |
+| Verified | Successfully tested |
+| Stable | Considered reliable |
+
+---
+
+# ⚠️ Known Limitations
+
+VODKA BETTER is currently in its early development phase.
+
+At this stage:
+
+- The complete source architecture has not yet been documented.
+- Performance improvements have not yet been independently benchmarked.
+- Planned features may change.
+- Hardware support must be verified.
+- Third-party SDK requirements must be reviewed.
+- Build instructions depend on the verified source configuration.
+
+The project will distinguish implemented functionality from experimental research and future plans.
+
+---
+
+# 🤝 Contributing
+
+Contributions, technical discussions, bug reports, and suggestions are welcome.
+
+### Before contributing
+
+1. Review the existing source architecture.
+2. Check current issues and development plans.
+3. Keep changes focused.
+4. Document new functionality.
+5. Include relevant test results.
+6. Avoid unnecessary rewrites.
+7. Respect all applicable licenses.
+8. Never include private credentials or unauthorized third-party assets.
+
+### Bug reports
+
+A useful bug report should include:
+
+- Operating system.
+- CPU and GPU.
+- Relevant software versions.
+- Steps to reproduce.
+- Expected behavior.
+- Actual behavior.
+- Relevant logs.
+- Screenshots where useful.
+
+### Feature requests
+
+Feature requests should explain:
+
+- The problem being addressed.
+- Why the feature is useful.
+- Expected behavior.
+- Potential technical considerations.
+
+---
+
+# 📜 Licensing & Attribution
 
 VODKA BETTER is an independent community development project.
 
 The original VODKA project and its contributors retain their respective ownership and attribution.
 
-Before incorporating or redistributing upstream code, dependencies, SDKs, or assets, their licenses and applicable conditions must be reviewed.
+Before incorporating or redistributing upstream code, dependencies, SDKs, or assets, the relevant licenses and distribution conditions must be reviewed.
 
-The license for this repository and any independently developed components will be documented clearly.
+The repository license and attribution information will be finalized after this review.
 
-## Disclaimer
+---
 
-VODKA BETTER is an independent development project and is not affiliated with, endorsed by, or officially supported by NVIDIA, AMD, Microsoft, or Rockstar Games.
+# ⚖️ Disclaimer
 
-Product names and trademarks belong to their respective owners.
+VODKA BETTER is not affiliated with, endorsed by, or officially supported by NVIDIA, AMD, Microsoft, or Rockstar Games.
+
+All trademarks and product names belong to their respective owners.
+
+The project focuses on independent graphics technology research, diagnostics, and development.
 
 No proprietary game files, copyrighted game assets, or unauthorized binaries are intended to be distributed through this repository.
 
 ---
 
-## Project Status
+# 📍 Current Project Status
 
-**Current status: Early Development**
+**Development Stage: Early Development**
 
-The initial focus is source-code inspection, architecture documentation, repository setup, and establishing a reliable development foundation.
+Current priorities:
 
-No performance improvements or compatibility claims should be considered verified until they have been implemented and tested.
+1. Establish the repository.
+2. Inspect the original VODKA source code.
+3. Understand the existing architecture.
+4. Verify licensing and dependencies.
+5. Establish a reproducible build environment.
+6. Begin diagnostics and performance research.
+
+Future releases will include documented changes, verified functionality, and relevant testing information.
 
 ---
 
-\<p align="center">
-&#x20; \<strong>VODKA BETTER\</strong>\<br/>
-&#x20; \<i>Built with engineering. Improved through testing.\</i>
-\</p>
+# ⭐ Project Philosophy
+
+We believe better graphics technology comes from understanding the entire rendering pipeline.
+
+We do not want meaningless FPS claims, undocumented modifications, or unnecessary rewrites.
+
+We want measurable improvements, maintainable code, transparent development, and reliable technology.
+
+**VODKA BETTER — Built with engineering. Improved through testing.**

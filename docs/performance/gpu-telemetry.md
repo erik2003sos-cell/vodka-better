@@ -36,7 +36,7 @@ Collect for five minutes at one-second intervals:
 
     powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\diagnostics\collect-gpu-telemetry.ps1 -IntervalSeconds 1 -DurationSeconds 300 -OutputPath .\results\gpu-session.csv
 
-The script creates the output directory when necessary. Stop early with Ctrl+C. Samples are exported after normal completion.
+The script creates the output directory when necessary, runs for the configured duration, and then exports the collected samples.
 
 ## Interpretation
 

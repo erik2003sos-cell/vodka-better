@@ -1,0 +1,46 @@
+# Local game / launcher data — never commit personal progression
+saves/
+save/
+saves-*/
+**/saves/
+**/save/
+**/backup*/
+*.sav
+*.save
+*.bak
+*.backup
+*.zip
+*.7z
+*.rar
+
+# Local VODKA / launcher user data and caches
+vodka-data/
+vodka-user-data/
+user-data/
+userdata/
+profiles/
+**/AppData/
+**/LocalLow/
+**/Saved/
+
+# Build output and binaries
+target/
+bin/
+obj/
+dist/
+build/
+*.exe
+*.dll
+*.pdb
+*.so
+*.dylib
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.token
+*.key
+*.pem
+secrets/
+credentials/
